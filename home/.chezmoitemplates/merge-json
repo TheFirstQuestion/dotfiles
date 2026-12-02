@@ -1,0 +1,38 @@
+{{- /*
+Merges the layer fragments for one tool into a single JSON document.
+Call: {{ template "merge-json" (dict "ctx" . "tool" "claude" "file" "settings.json" "local" "claude.local.json") }}
+  ctx   the caller's template data (. at the call site)
+  tool  folder under each layer (claude, vscode)
+  file  fragment file name under layers/<layer>/<tool>/
+  local optional: name of an untracked fragment in ~/.config/dotfiles/, read last
+Layer order, least to most specific: shared, OS (macos only for now), group, machine. Missing fragments are skipped.
+Fragments are strict JSON. The token __HOME__ is replaced with the home directory before parsing, because fragments are read raw and cannot use template data.
+Semantics: objects deep-merge, arrays concatenate and de-duplicate, scalars take the most specific layer. No remove syntax.
+*/ -}}
+{{- $ctx := .ctx -}}
+{{- $dirs := includeTemplate "layer-dirs" $ctx | splitList "\n" -}}
+{{- $paths := list -}}
+{{- range $dir := $dirs -}}
+{{-   $paths = append $paths (printf "%s/%s/%s" $dir $.tool $.file) -}}
+{{- end -}}
+{{- if hasKey $ "local" -}}
+{{-   $paths = append $paths (printf "%s/.config/dotfiles/%s" $ctx.chezmoi.homeDir $.local) -}}
+{{- end -}}
+{{- $docs := list -}}
+{{- range $path := $paths -}}
+{{-   if stat $path -}}
+{{-     $docs = append $docs (include $path | replace "__HOME__" $ctx.chezmoi.homeDir | fromJson) -}}
+{{-   end -}}
+{{- end -}}
+{{- $program := `
+def dedup: reduce .[] as $x ([]; if any(.[]; . == $x) then . else . + [$x] end);
+def merge($a; $b):
+  if ($a|type) == "object" and ($b|type) == "object" then
+    reduce (($a|keys) + ($b|keys) | unique)[] as $k ({};
+      .[$k] = (if ($a|has($k)) and ($b|has($k)) then merge($a[$k]; $b[$k])
+               elif ($b|has($k)) then $b[$k] else $a[$k] end))
+  elif ($a|type) == "array" and ($b|type) == "array" then ($a + $b | dedup)
+  else $b end;
+reduce .[1:][] as $l (.[0]; merge(.; $l))
+` -}}
+{{- $docs | jq $program | first | toPrettyJson }}

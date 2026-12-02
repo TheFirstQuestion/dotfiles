@@ -1,0 +1,28 @@
+# Tracked on the default branch, never pinned (user decision): whatever upstream holds runs as shell code in every new shell. Shallow clones, fast-forward-only pulls, refreshed weekly. Force now with: chezmoi apply --refresh-externals
+{{- $plugins := dict
+    "zsh-autosuggestions" "https://github.com/zsh-users/zsh-autosuggestions.git"
+    "zsh-syntax-highlighting" "https://github.com/zsh-users/zsh-syntax-highlighting.git"
+    "git-auto-status" "https://gist.github.com/475ee7768efc03727f21.git"
+    "zsh-better-npm-completion" "https://github.com/lukechilds/zsh-better-npm-completion.git" }}
+
+[".oh-my-zsh"]
+    type = "git-repo"
+    url = "https://github.com/ohmyzsh/ohmyzsh.git"
+    refreshPeriod = "168h"
+    clone.args = ["--depth", "1"]
+    pull.args = ["--ff-only"]
+
+[".oh-my-zsh/custom/themes/powerlevel10k"]
+    type = "git-repo"
+    url = "https://github.com/romkatv/powerlevel10k.git"
+    refreshPeriod = "168h"
+    clone.args = ["--depth", "1"]
+    pull.args = ["--ff-only"]
+{{ range $name, $url := $plugins }}
+[".oh-my-zsh/custom/plugins/{{ $name }}"]
+    type = "git-repo"
+    url = {{ $url | quote }}
+    refreshPeriod = "168h"
+    clone.args = ["--depth", "1"]
+    pull.args = ["--ff-only"]
+{{ end }}

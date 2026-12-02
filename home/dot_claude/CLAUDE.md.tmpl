@@ -1,0 +1,2 @@
+{{- /* Generated: the shared instructions plus the claude/CLAUDE.md fragment of the group and machine layers, in layer order. */ -}}
+{{ includeTemplate "concat-layers" (dict "ctx" . "tool" "claude" "file" "CLAUDE.md") | trim }}

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Abort the apply (before any file is written) if the top-level Archive folders are missing. Several managed files live under ~/{{ .archive.root }}.
+archive="$HOME/{{ .archive.root }}"
+missing=0
+{{ range .archive.folders -}}
+if [[ ! -d "$archive/"{{ . | quote }} ]]; then
+  echo "Missing: $archive/"{{ . | quote }} >&2
+  missing=1
+fi
+{{ end -}}
+if ((missing)); then
+  echo "Run: run_script init-archive ~/{{ .archive.root }}   (install.sh does this on a new machine)" >&2
+  exit 1
+fi

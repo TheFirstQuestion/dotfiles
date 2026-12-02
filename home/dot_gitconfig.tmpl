@@ -1,0 +1,15 @@
+[credential]
+helper = cache --timeout=31536000
+[core]
+excludesfile = {{ .chezmoi.workingTree }}/templates/gitignore
+[init]
+defaultBranch = main
+[pull]
+rebase = false
+[push]
+autoSetupRemote = true
+{{- /* [user] identity comes from the git/gitconfig fragment of the group and machine layers; later layers win. */}}
+{{ template "concat-layers" (dict "ctx" . "tool" "git" "file" "gitconfig") }}
+# Machine-specific settings; must stay at the end so its values take precedence
+[include]
+	path = ~/.gitconfig.local

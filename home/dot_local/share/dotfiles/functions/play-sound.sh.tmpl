@@ -1,0 +1,12 @@
+{{- /* Template only so the default sound path can point into the repo checkout, where assets/ lives (assets are never applied). */ -}}
+# Play a sound file. Parameter: path to the sound (default: the repo's ding.wav). Picks whichever player exists (afplay, paplay, pw-play, aplay); with none installed it silently does nothing.
+play_sound() {
+  local sound="${1:-{{ .chezmoi.workingTree }}/assets/audio/ding.wav}"
+  local player
+  for player in afplay paplay pw-play aplay; do
+    if command -v "$player" >/dev/null 2>&1; then
+      "$player" "$sound"
+      return
+    fi
+  done
+}

@@ -1,0 +1,17 @@
+{{- /* Prompts once for the group and machine, then records them in ~/.config/chezmoi/chezmoi.toml. The prompt text is the bare key name because --promptString matches on the prompt text: chezmoi init --promptString group=personal,machine=sMac02. Values: group is work/Dimer_Health or personal; machine is wMac01 or sMac02. */ -}}
+{{- $group := promptStringOnce . "group" "group" -}}
+{{- $machine := promptStringOnce . "machine" "machine" -}}
+{{- /* Reject typos: a wrong value would silently skip layers and gated files. Add a group or machine here when one is added under layers/. */ -}}
+{{- $valid := dict "work/Dimer_Health" (list "wMac01") "personal" (list "sMac02") -}}
+{{- if not (hasKey $valid $group) -}}
+{{-   fail (printf "unknown group %q; expected one of: work/Dimer_Health, personal" $group) -}}
+{{- end -}}
+{{- if not (has $machine (index $valid $group)) -}}
+{{-   fail (printf "unknown machine %q for group %q; expected one of: %s" $machine $group (join ", " (index $valid $group))) -}}
+{{- end -}}
+# The checkout always lives at ~/dotfiles; .chezmoiroot then makes ~/dotfiles/home the source root.
+sourceDir = {{ joinPath .chezmoi.homeDir "dotfiles" | quote }}
+
+[data]
+    group = {{ $group | quote }}
+    machine = {{ $machine | quote }}

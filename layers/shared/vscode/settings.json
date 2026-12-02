@@ -1,0 +1,336 @@
+{
+	"semgrep.scan.configuration": ["~/dotfiles/semgrep/rules"],
+	"semgrep.scan.onlyGitDirty": false,
+	"semgrep.useExperimentalLS": true,
+	"telemetry.telemetryLevel": "off",
+	"workbench.startupEditor": "none",
+	"files.autoSave": "afterDelay",
+	"editor.fontSize": 18,
+	"editor.wordWrap": "on",
+	"editor.formatOnSave": true,
+	"terminal.external.osxExec": "iTerm2.app",
+	"editor.fontFamily": "FontAwesome, 'MesloLGS NF', Menlo, Monaco, 'Courier New', monospace",
+	"terminal.integrated.fontSize": 16,
+	"update.showReleaseNotes": false,
+	"files.exclude": {
+		"*.~lock.*": true,
+		"*.docx": true,
+		"*.pyc": true,
+		"*.xlsx": true,
+		"**.pdf": true,
+		"**/__init__.py": true,
+		"**/__pycache__": true,
+		"**/.ipynb_checkpoints": true,
+		"**/node_modules": true,
+		"package-lock.json": true,
+		"wiki-data": true
+	},
+	"window.zoomLevel": 0.6,
+	"explorer.decorations.badges": false,
+	"json.format.keepLines": true,
+	"editor.tabSize": 2,
+	"zenMode.hideLineNumbers": false,
+	"search.showLineNumbers": true,
+	"jupyter.askForKernelRestart": false,
+	"notebook.cellFocusIndicator": "border",
+	"notebook.cellToolbarVisibility": "hover",
+	"notebook.output.textLineLimit": 100,
+	"editor.renderWhitespace": "none",
+	"[jsonc]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"workbench.colorCustomizations": {
+		"[An Old Hope]": {
+			"statusBar.foreground": "#aaa",
+			"statusBar.background": "#282828",
+			"sideBar.border": "#444",
+			"list.inactiveSelectionBackground": "#97f8573b",
+			"tree.indentGuidesStroke": "#787878",
+			"tree.tableColumnsBorder": "#787878",
+			"tab.activeForeground": "#fff",
+			"tab.activeBackground": "#363636",
+			"tab.border": "#444",
+			"tab.hoverBackground": "#343434",
+			"tab.hoverForeground": "#ccc"
+		}
+	},
+	"editor.tokenColorCustomizations": {
+		"textMateRules": [
+			{
+				"scope": "comment",
+				"settings": {
+					"fontStyle": "italic",
+					"foreground": "#ff0000"
+				}
+			},
+			{
+				"scope": "comment.line",
+				"settings": {
+					"fontStyle": "italic",
+					"foreground": "#ff0000"
+				}
+			},
+			{
+				"scope": "comment.line.double-slash",
+				"settings": {
+					"fontStyle": "italic",
+					"foreground": "#ff0000"
+				}
+			},
+			{
+				"scope": "comment.block.documentation",
+				"settings": {
+					"fontStyle": "italic",
+					"foreground": "#ff0000",
+					"fontStyle": "bold"
+				}
+			},
+			{
+				"scope": "string.quoted.docstring.multi.python",
+				"settings": {
+					"fontStyle": "italic",
+					"foreground": "#ff0000",
+					"fontStyle": "bold"
+				}
+			}
+		]
+	},
+	"terminal.integrated.inheritEnv": false,
+	"indentRainbow.lightIndicatorStyleLineWidth": 4,
+	"indentRainbow.colors": ["rgba(0, 0, 0, 0.03)", "rgba(255, 255, 255, 0.03)"],
+	"indentRainbow.errorColor": "",
+	"indentRainbow.ignoreErrorLanguages": ["*"],
+	"eslint.alwaysShowStatus": true,
+	"editor.matchBrackets": "never",
+	"subtleBrackets.style": {
+		"borderWidth": "26px",
+		"borderColor": "rgba(255, 255, 255, 0.4)"
+	},
+	"subtleBrackets.disableNative": false,
+	"[markdown]": {
+		"editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+	},
+	"[javascriptreact]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"editor.wordWrapColumn": 120,
+	"editor.wrappingIndent": "deepIndent",
+	"[css]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"emmet.showAbbreviationSuggestions": false,
+	"emmet.excludeLanguages": ["markdown", "*"],
+	"emmet.showExpandedAbbreviation": "never",
+	"editor.minimap.showSlider": "always",
+	"notebook.lineNumbers": "on",
+	"python.analysis.diagnosticSeverityOverrides": {
+		"reportMissingImports": "none",
+		"reportMissingModuleSource": "none"
+	},
+	"workbench.editor.restoreViewState": false,
+	"window.restoreWindows": "none",
+	"explorer.confirmDragAndDrop": false,
+	"extensions.ignoreRecommendations": true,
+	"markdownlint.config": {
+		"no-inline-html": false
+	},
+	"rainbow_csv.csv_lint_detect_trailing_spaces": true,
+	"rainbow_csv.enable_context_menu_head": true,
+	"rainbow_csv.enable_context_menu_tail": true,
+	"[javascript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"alex-linter.noBinary": true,
+	"editor.tabCompletion": "on",
+	"editor.snippetSuggestions": "top",
+	"[html]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[scss]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"explorer.confirmDelete": false,
+	"git.alwaysShowStagedChangesResourceGroup": true,
+	"git.enableStatusBarSync": false,
+	"git.openRepositoryInParentFolders": "always",
+	"explorer.autoReveal": "focusNoScroll",
+	"explorer.compactFolders": false,
+	"terminal.explorerKind": "external",
+	"cSpell.autoFormatConfigFile": true,
+	"cSpell.noConfigSearch": true,
+	"search.smartCase": true,
+	"scm.inputFontSize": 15,
+	"window.newWindowDimensions": "maximized",
+	"window.customMenuBarAltFocus": false,
+	"workbench.settings.openDefaultSettings": true,
+	"workbench.tips.enabled": false,
+	"cSpell.userWords": [
+		"autoresize",
+		"axios",
+		"backgrounded",
+		"backgrounding",
+		"Blockquotes",
+		"Convo",
+		"Dedup",
+		"dialpad",
+		"dont",
+		"dotenv",
+		"downvote",
+		"falsey",
+		"firestore",
+		"FLAC",
+		"GPT",
+		"gpteach",
+		"headshot",
+		"Headshots",
+		"Homelab",
+		"hupper",
+		"iframes",
+		"Improv",
+		"Lowkey",
+		"Medplum",
+		"MOBI",
+		"Multinomial",
+		"Musescore",
+		"Nums",
+		"Nuxt",
+		"OPENAI",
+		"Opferman",
+		"predeploy",
+		"Pressable",
+		"qualtrics",
+		"showrunner",
+		"signup",
+		"Sonarr",
+		"sopferman",
+		"tastebud",
+		"thefirstquestion",
+		"Toastify",
+		"tqdm",
+		"Typebox",
+		"uids",
+		"upserted",
+		"upserts",
+		"upvote",
+		"Wordmark",
+		"worktree",
+		"worktrees",
+		"xkcd"
+	],
+	"[json]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[python]": {
+		"editor.defaultFormatter": "charliermarsh.ruff",
+		"editor.formatOnSave": true
+	},
+	"notebook.formatOnCellExecution": true,
+	"eslint.format.enable": true,
+	"python.condaPath": "~/miniconda3/bin/conda",
+	"docsView.documentationView.updateMode": "sticky",
+	"workbench.editor.empty.hint": "hidden",
+	"github.copilot.enable": {
+		"*": false,
+		"plaintext": false,
+		"markdown": false,
+		"scminput": false
+	},
+	"workbench.welcomePage.extraAnnouncements": false,
+	"files.hotExit": "off",
+	"editor.formatOnPaste": true,
+	"rainbow_csv.rbql_with_headers_by_default": true,
+	"rainbow_csv.comment_prefix": "#",
+	"files.associations": {
+		"dunstrc": "editorconfig",
+		".env": "shellscript",
+		"*.env": "shellscript",
+		"*.vue": "vue"
+	},
+	"python.createEnvironment.contentButton": "hide",
+	"javascript.updateImportsOnFileMove.enabled": "always",
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"python.terminal.activateEnvInCurrentTerminal": true,
+	"pylint.lintOnChange": true,
+	"python.linting.pylintEnabled": false,
+	"python.linting.enabled": true,
+	"[ignore]": {
+		"editor.defaultFormatter": "foxundermoon.shell-format"
+	},
+	"[shellscript]": {
+		"editor.defaultFormatter": "foxundermoon.shell-format"
+	},
+	"window.confirmSaveUntitledWorkspace": false,
+	"editor.stickyScroll.enabled": false,
+	"[dotenv]": {
+		"editor.defaultFormatter": "foxundermoon.shell-format"
+	},
+	"editor.minimap.renderCharacters": false,
+	"editor.inlineSuggest.suppressSuggestions": true,
+	"cody.commandCodeLenses": false,
+	"editor.minimap.enabled": true,
+	"typescript.updateImportsOnFileMove.enabled": "always",
+	"workbench.navigationControl.enabled": false,
+	"workbench.layoutControl.enabled": false,
+	"window.commandCenter": false,
+	"workbench.colorTheme": "Blackboard Pro",
+	"dart.openDevTools": "flutter",
+	"dart.debugExternalPackageLibraries": false,
+	"dart.debugSdkLibraries": false,
+	"cSpell.ignorePaths": [
+		"package-lock.json",
+		"node_modules",
+		"vscode-extension",
+		".git/{info,lfs,logs,refs,objects}/**",
+		".git/{index,*refs,*HEAD}"
+	],
+	"[vue]": {},
+	"dart.devToolsLocation": {
+		"default": "beside",
+		"inspector": "beside"
+	},
+	"database-client.autoSync": true,
+	"chat.mcp.autostart": "newAndOutdated",
+	"[dockercompose]": {
+		"editor.insertSpaces": true,
+		"editor.tabSize": 2,
+		"editor.autoIndent": "advanced",
+		"editor.defaultFormatter": "redhat.vscode-yaml"
+	},
+	"[github-actions-workflow]": {
+		"editor.defaultFormatter": "redhat.vscode-yaml"
+	},
+	"chat.editor.wordWrap": "on",
+	"chat.editor.fontSize": 14,
+	"chat.fontSize": 14,
+	"terminal.integrated.tabs.enabled": false,
+	"[sql]": {
+		"editor.defaultFormatter": "cweijan.vscode-postgresql-client2"
+	},
+	"github.copilot.nextEditSuggestions.enabled": true,
+	"terminal.integrated.initialHint": false,
+	"chat.viewSessions.orientation": "stacked",
+	"claudeCode.preferredLocation": "panel",
+	"claudeCode.disableLoginPrompt": true,
+	"claudeCode.enableNewConversationShortcut": true,
+	"chat.mcp.gallery.enabled": true,
+	"diffEditor.renderSideBySide": true,
+	"cSpell.enabledNotifications": {
+		"Lines too Long": false,
+		"Average Word Length too Long": false,
+		"Maximum Word Length Exceeded": false
+	},
+	"scm.repositories.selectionMode": "single",
+	"python.analysis.typeCheckingMode": "standard",
+	"diffEditor.ignoreTrimWhitespace": true,
+	"csv.maxFileSizeMB": 0,
+	"security.promptForLocalFileProtocolHandling": false,
+	"window.openFoldersInNewWindow": "on",
+	"semgrep.metrics": false,
+	"workbench.activityBar.location": "top",
+	"network.meteredConnection": "off",
+	"githubPullRequests.pullBranch": "never",
+	"claudeCode.archiveInactiveSessions": 2,
+	"claudeCode.respectGitIgnore": false,
+	"claudeCode.hideOnboarding": true,
+	"githubPullRequests.fileListLayout": "flat"
+}

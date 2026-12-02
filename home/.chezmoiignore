@@ -1,0 +1,32 @@
+{{- /* Target paths relative to ~. One block per section, ordered like the layers: OS, group, machine. */ -}}
+# Never apply a skill's tests
+.claude/skills/*/tests
+
+# Learnings files are untracked, hand-grown state on each machine; chezmoi must never write or overwrite them
+.claude/skills/quiz-me/quiz-learnings.md
+.claude/skills/after-pr-questions/boss-patterns.md
+.claude/skills/senior-pr-questions/senior-pr-learnings.md
+.claude/skills/debug-by-question/debug-learnings.md
+
+# OS: macOS only
+{{ if ne .chezmoi.os "darwin" -}}
+Library/Application Support/Code
+.local/share/dotfiles/scripts/hidden-files-hide.sh
+.local/share/dotfiles/scripts/hidden-files-show.sh
+{{ end }}
+
+# Group: work/Dimer_Health only
+{{ if ne .group "work/Dimer_Health" -}}
+.claude/skills/find
+.claude/skills/parse-logs
+.claude/skills/set-up-worktree
+{{ end }}
+
+# Group: personal only
+{{ if ne .group "personal" -}}
+.ssh
+Archive
+.local/share/dotfiles/scripts/backup.sh
+{{ end }}
+
+# Machine: nothing is machine-gated yet

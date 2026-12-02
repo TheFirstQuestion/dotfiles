@@ -7,9 +7,16 @@
 *.code-workspace
 
 **/.claude/settings.local.json
+# Old Dotbot-era locations: after the cutover merge these untracked files can still sit in the checkout under claude/skills/
 claude/skills/quiz-me/quiz-learnings.md
 claude/skills/after-pr-questions/boss-patterns.md
-claude/skills/synced/
+claude/skills/senior-pr-questions/senior-pr-learnings.md
+claude/skills/debug-by-question/debug-learnings.md
+home/dot_claude/skills/quiz-me/quiz-learnings.md
+home/dot_claude/skills/after-pr-questions/boss-patterns.md
+home/dot_claude/skills/senior-pr-questions/senior-pr-learnings.md
+home/dot_claude/skills/debug-by-question/debug-learnings.md
+home/dot_claude/skills/synced/
 temp/*
 
 ########################### Node ###########################
@@ -140,3 +147,6 @@ Temporary Items
 
 
 
+
+# Design docs and plans are local-only (they describe private setup); back them up yourself
+docs/superpowers

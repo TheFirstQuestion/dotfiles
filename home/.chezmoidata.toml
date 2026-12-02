@@ -1,0 +1,14 @@
+# Archive folder names, referenced from one place by templates and run scripts. The folders themselves are created by init-archive.sh (run_script init-archive ~/Archive). The names contain spaces; renaming them is a separate project.
+[archive]
+    root = "Archive"
+    applicationFiles = "07 Application Files"
+    folders = [
+        "01 Personal",
+        "02 School",
+        "03 Work",
+        "04_Projects",
+        "05 Downloaded Files",
+        "06 Backups",
+        "07 Application Files",
+        "99 Trash",
+    ]

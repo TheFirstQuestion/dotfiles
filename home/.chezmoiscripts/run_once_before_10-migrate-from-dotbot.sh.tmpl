@@ -1,0 +1,117 @@
+#!/bin/bash
+# One-time migration from the Dotbot symlink setup to chezmoi. Runs before the first apply on each Mac, and again only if this script's text changes.
+#   1. wMac01 only: turns the ~/.claude symlink (to the external drive) into a real directory holding the same contents. Run with no Claude Code session open.
+#   2. Writes a manifest of the old links, then removes every old link that points into the dotfiles repo.
+#   3. Copies any real file or folder that chezmoi is about to replace into the backup.
+# Everything goes to ~/.dotfiles-migration-backup/<timestamp>/. Nothing here deletes the backup or the external Claude directory; delete those by hand after verifying the apply. *.bak files from the old runbook are left alone.
+set -euo pipefail
+
+stamp="$(date +%Y%m%d-%H%M%S)"
+backup="$HOME/.dotfiles-migration-backup/$stamp"
+manifest="$backup/old-links.txt"
+# Old links point into the checkout at ~/dotfiles (and into the working tree this apply runs from, if different).
+repos=("$HOME/dotfiles" {{ .chezmoi.workingTree | quote }})
+mkdir -p "$backup"
+
+points_into_repo() {
+  local target repo
+  target="$(readlink "$1")"
+  for repo in "${repos[@]}"; do
+    [[ "$target" == "$repo"/* ]] && return 0
+  done
+  return 1
+}
+
+{{ if eq .machine "wMac01" -}}
+# ---- 1. wMac01: ~/.claude is a link to the external drive; make it a real directory ----
+if [[ -L "$HOME/.claude" ]]; then
+  external="$(readlink "$HOME/.claude")"
+  if pgrep -x claude >/dev/null; then
+    echo "Close every Claude Code session, then re-run (they hold files inside ~/.claude)." >&2
+    exit 1
+  fi
+  if [[ ! -d "$external" ]]; then
+    echo "~/.claude points at $external, which is not available. Mount it and re-run." >&2
+    exit 1
+  fi
+  # Two full copies are made (backup and the new real directory), plus 1 GB of headroom. Sizes are in KB.
+  need=$(( $(du -sk "$external" | cut -f1) * 2 + 1048576 ))
+  free="$(df -k "$HOME" | awk 'NR==2 {print $4}')"
+  if ((free < need)); then
+    echo "Not enough free disk space for two copies of $external." >&2
+    exit 1
+  fi
+  mkdir -p "$backup/claude-external"
+  rsync -a "$external/" "$backup/claude-external/"
+  # Build the real directory beside the link first so a failed copy never leaves ~/.claude empty.
+  rm -rf "$HOME/.claude.migrating"
+  mkdir "$HOME/.claude.migrating"
+  rsync -a "$external/" "$HOME/.claude.migrating/"
+  rm "$HOME/.claude"
+  mv "$HOME/.claude.migrating" "$HOME/.claude"
+  echo "~/.claude is now a real directory. The external copy at $external is untouched; delete it by hand once the apply is verified."
+fi
+{{ end -}}
+
+# ---- 2. Old links (the Dotbot links, plus any made by the old new-machine-setup runbook) ----
+vscode_user="$HOME/Library/Application Support/Code/User"
+musescore="$HOME/{{ .archive.root }}/{{ .archive.applicationFiles }}/MuseScore4"
+# Links chezmoi replaces with real files.
+managed=(
+  "$HOME/.zshrc" "$HOME/.p10k.zsh" "$HOME/.gitconfig" "$HOME/.ssh/config" "$HOME/.editorconfig"
+  "$vscode_user/settings.json" "$vscode_user/snippets" "$vscode_user/keybindings.json"
+  "$HOME/.prettierrc.js" "$HOME/.prettierrc.yaml"
+  "$HOME/.config/ccstatusline/settings.json"
+  "$HOME/.claude/settings.json" "$HOME/.claude/CLAUDE.md" "$HOME/.claude/skills" "$HOME/.claude/hooks" "$HOME/.claude/scripts"
+  "$musescore/Plugins" "$musescore/Styles" "$musescore/Templates"
+)
+# Links that are no longer created at all (templates are now read from the checkout).
+retired=("$HOME/Templates/README.md" "$HOME/Templates/.gitignore" "$HOME/Templates/.env.local")
+
+# The learnings files are untracked, hand-grown state that physically lives in the checkout behind the ~/.claude/skills link. Copy them out first (also restoring any that a merge already removed from the checkout and that you saved to ~/.dotfiles-migration-backup/learnings/ beforehand), and put them back once the link is gone. chezmoi ignores them and never overwrites them.
+learnings=(
+  "quiz-me/quiz-learnings.md"
+  "after-pr-questions/boss-patterns.md"
+  "senior-pr-questions/senior-pr-learnings.md"
+  "debug-by-question/debug-learnings.md"
+)
+mkdir -p "$backup/learnings"
+for file in "${learnings[@]}"; do
+  if [[ -f "$HOME/.claude/skills/$file" ]]; then
+    cp -p "$HOME/.claude/skills/$file" "$backup/learnings/$(basename "$file")"
+  fi
+done
+
+to_remove=()
+for link in "${managed[@]}" "${retired[@]}"; do
+  if [[ -L "$link" ]] && points_into_repo "$link"; then
+    printf '%s -> %s\n' "$link" "$(readlink "$link")" >> "$manifest"
+    to_remove+=("$link")
+  fi
+done
+for link in "${to_remove[@]+"${to_remove[@]}"}"; do
+  rm "$link"
+done
+
+# Put the learnings files back under the real ~/.claude/skills (never overwrite one that is already there).
+for file in "${learnings[@]}"; do
+  name="$(basename "$file")"
+  source_copy="$backup/learnings/$name"
+  [[ -f "$source_copy" ]] || source_copy="$HOME/.dotfiles-migration-backup/learnings/$name"
+  if [[ -f "$source_copy" && ! -e "$HOME/.claude/skills/$file" ]]; then
+    mkdir -p "$HOME/.claude/skills/$(dirname "$file")"
+    cp -p "$source_copy" "$HOME/.claude/skills/$file"
+  fi
+done
+
+# ---- 3. Back up real files and folders chezmoi is about to replace ----
+mkdir -p "$backup/files"
+for path in "${managed[@]}"; do
+  if [[ -e "$path" && ! -L "$path" ]]; then
+    rel="${path#"$HOME"/}"
+    mkdir -p "$backup/files/$(dirname "$rel")"
+    cp -R "$path" "$backup/files/$rel"
+  fi
+done
+
+echo "Migration done. Backup and manifest: $backup"

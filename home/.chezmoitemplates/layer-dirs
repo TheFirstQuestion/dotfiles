@@ -1,0 +1,12 @@
+{{- /*
+Newline-separated layer directories under layers/, least to most specific: shared, OS (macos only for now), group, machine. Takes the caller's template data (.) directly.
+Use: {{ range $dir := includeTemplate "layer-dirs" . | splitList "\n" }}
+*/ -}}
+{{- $root := printf "%s/layers" .chezmoi.workingTree -}}
+{{- $dirs := list (printf "%s/shared" $root) -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $dirs = append $dirs (printf "%s/macos" $root) -}}
+{{- end -}}
+{{- $dirs = append $dirs (printf "%s/%s" $root .group) -}}
+{{- $dirs = append $dirs (printf "%s/%s/%s" $root .group .machine) -}}
+{{- join "\n" $dirs -}}

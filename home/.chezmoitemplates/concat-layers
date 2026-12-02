@@ -1,0 +1,10 @@
+{{- /*
+Emits the raw text of layers/<layer>/<tool>/<file> for every layer that has it, in layer order (see layer-dirs), each followed by a newline. Missing fragments are skipped.
+Call: {{ template "concat-layers" (dict "ctx" . "tool" "zsh" "file" "env.zsh") }}
+*/ -}}
+{{- range $dir := includeTemplate "layer-dirs" .ctx | splitList "\n" -}}
+{{-   $path := printf "%s/%s/%s" $dir $.tool $.file -}}
+{{-   if stat $path }}
+{{ include $path }}
+{{-   end -}}
+{{- end -}}

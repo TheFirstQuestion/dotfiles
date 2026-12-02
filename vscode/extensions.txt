@@ -1,4 +1,4 @@
-# VS Code extensions, one ID per line. Installed by scripts/new-machine-setup.sh.
+# VS Code extensions, one ID per line. Installed by install.sh.
 # Rebuilt from the extensions vscode/settings.json configures, then trimmed by hand. To pick up new extensions, compare against `code --list-extensions` and add them here (don't overwrite this file with that output, since that drops the grouping and the trimming).
 
 # Theme
