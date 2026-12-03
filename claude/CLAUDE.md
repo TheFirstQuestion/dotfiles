@@ -87,14 +87,6 @@ git -C /Users/steven/Archive/04_Projects/dimer-flutter diff main lib/foo.dart
 
 When starting feature work that needs git isolation, always use the `set-up-worktree` skill. Never use `superpowers:using-git-worktrees`.
 
-## Plans and implementation
-
-When writing and implementing plans, don't commit intermediate steps — just run /pre-commit at the end.
-
-## PR description
-
-Update the PR description to reflect current changes **before pushing code**, so that automated code reviewers have accurate context when they run. Use the `update-pr-description` skill.
-
 ## Git rules
 
 - Always commit to a feature branch. Never commit directly to main.
@@ -102,9 +94,3 @@ Update the PR description to reflect current changes **before pushing code**, so
 - **Use `~/.claude/scripts/git-commit.sh "<subject>" "[body]"` to commit** instead of a heredoc `git commit -m`. The script appends the required footer automatically and avoids shell-obfuscation permission prompts. Only fall back to raw `git commit` if the script is unavailable.
 - All tests must pass, lint must be clean, and code must be formatted before committing. Run the formatter, linter, and test suite before every commit and fix any failures first.
 - Before committing, remove unused code. Commented-out code must have an inline comment explaining why it is commented out but not deleted (e.g. a ticket number, a known reason it may be re-enabled). Commented-out code with no explanation is not allowed.
-- **Never commit unless the user explicitly asks.** After finishing implementation, stop and wait. Do not commit as a final step of any flow unless told to.
-- **Running `/pre-commit` is itself the explicit ask.** Its Steps 5 and 6 are designed to commit and push without pausing for a second confirmation — the permission prompts on `git-commit.sh` and `git push` are the gate. Do not layer an additional "want me to commit?" question on top of that flow; it defeats the purpose of the skill.
-
-## Subagents
-
-- When dispatching implementer subagents via `superpowers:subagent-driven-development`, remove the commit step from every implementer prompt. Replace it with: **"Do NOT commit your work. Leave changes staged or unstaged. The human will commit after all tasks are complete."**

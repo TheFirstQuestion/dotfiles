@@ -155,7 +155,7 @@ try {
 // Null handling not yet implemented — see PROJ-456
 ```
 
-Any `TODO` or `FIXME` in the diff must be removed or replaced as above; the pre-commit review flags them as debug artifacts.
+Any `TODO` or `FIXME` in the diff must be removed or replaced as above; they are debug artifacts and should not land in committed code.
 
 ### Rule 6: Add reference links for workarounds and external decisions
 
@@ -203,7 +203,7 @@ Do NOT add a file header when:
 
 ## Audit Workflow
 
-When asked to audit a file, or as part of pre-commit review:
+When asked to audit a file, or before committing:
 
 ### Step 1 — Collect the symbol list
 

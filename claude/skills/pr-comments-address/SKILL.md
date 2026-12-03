@@ -205,4 +205,4 @@ Verification complete.
 
 Omit the `(<K> embedded finding(s) ...)` parenthetical entirely when `embeddedReplies` was empty — don't print it as "(0 embedded...)".
 
-Then stop. Do not push or create commits unless the developer explicitly asks.
+Then stop.

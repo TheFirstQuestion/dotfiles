@@ -79,7 +79,7 @@ All custom shell functions live in `functions/`. Adding a new `.sh` file there m
 | `prettier/` | `~/.prettierrc.js`, `~/.prettierrc.yaml` |
 | `iterm/` | iTerm2 color scheme (`brogrammer.itermcolors`) |
 | `musescore/` | Plugins, styles, templates |
-| `archive/` | Configs, scripts, and assets for tools no longer in active use (Atom, i3, polybar, rofi, dunst, autorandr, Nemo, conda, Firefox, Terminator, feh, and old Linux scripts) |
+| `archive/` | Configs, scripts, and assets for tools no longer in active use (Atom, i3, polybar, rofi, dunst, autorandr, Nemo, conda, Terminator, feh), plus retired scripts and retired Claude skills and hooks |
 | `claude/` | Claude Code global config (`settings.json`, `CLAUDE.md`) |
 | `semgrep/` | Local-only custom lint rules for VSCode (via Semgrep extension) |
 | `assets/` | `ding.wav`, the sound played by the Claude Code hooks in `claude/settings.json` |

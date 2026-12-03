@@ -230,7 +230,7 @@ gh pr view <PR> --json title,body
 Compare the description against the changes being planned for each selected comment. Ask: does the existing description accurately reflect what the PR does after these changes land?
 
 - **If yes** — note "PR description is current" in the plan and move on.
-- **If no** — add a note in the plan (see § 5.5) recommending `/update-pr-description` be run before merging, with a one-sentence reason.
+- **If no** — add a note in the plan (see § 5.5) recommending the PR description be updated before merging, with a one-sentence reason.
 
 #### 5.5 — Compile the plan document
 
@@ -309,7 +309,7 @@ Written with Claude Code
 
 **Closing sections:**
 
-- `## PR description` — either "PR description is current — no update needed" or "Run `/update-pr-description` before merging — <reason>"
+- `## PR description` — either "PR description is current — no update needed" or "Update the PR description before merging — <reason>"
 - `## Parallelism recommendation` — if N >= 2, note which comments can be addressed concurrently (no overlapping files) vs. which must be sequential (same file — edits shift line numbers)
 - `## Pre-commit checklist` — `pnpm lint:fix` passes, plus any convention checks identified above
 

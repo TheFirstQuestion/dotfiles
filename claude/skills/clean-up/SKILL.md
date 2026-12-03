@@ -50,7 +50,7 @@ Collect every location with non-empty output, along with its list of entries. Sk
 Stashes are stored once per repo (`refs/stash`) and shared by every linked worktree, so evaluate the `---STASHES---` section once per repo — not once per worktree. Each line is `<ref>|<hash>|<unix time>|<subject>`.
 
 **Auto-drop (no prompt)** — a stash is obviously unnecessary if either:
-- Its subject starts with `pre-commit backup` **and** it is more than 24 hours old. These are safety nets created by the `pre-commit` skill; once a day has passed the run that created it has long finished. (The age guard protects a pre-commit run that is still in progress.)
+- Its subject starts with `pre-commit backup` **and** it is more than 24 hours old. These are leftover safety nets from the now-archived `pre-commit` skill; no live run can still depend on one after a day. (The age guard is kept as a conservative margin.)
 - Its changes are already in the current work — `git -C <repo> diff --quiet HEAD <hash>` exits 0 (the stash tree is identical to `HEAD`).
 
 **Drop with its branch (no separate prompt)** — a stash whose subject names a branch (`On <branch>:` / `WIP on <branch>:`) that the user confirms for deletion in Step 4. Confirming the branch/worktree deletion covers its stashes; do not ask about them again. If the user declines to delete that branch, the stash falls through to the next category.
@@ -211,6 +211,6 @@ Report:
 | Using `-D` without confirmation | Only use `-D` if the user explicitly confirmed for a branch `git branch -d` refuses |
 | Deleting `main`/`master`/`develop` | Excluded from classification — never offered for deletion |
 | Bulk-deleting temp/ without listing filenames | Always show the filenames first — a temp file may be an active plan, not stale scratch work |
-| Dropping a `pre-commit backup` stash that is less than 24 hours old | A pre-commit run may still be in progress and depend on it — the age guard is mandatory |
+| Dropping a `pre-commit backup` stash that is less than 24 hours old | The stash may be a recent, still-wanted safety net — the age guard is mandatory |
 | Dropping stashes by ascending index | `stash@{N}` renumbers after each drop, so you drop the wrong entry. Drop highest index first |
 | Evaluating stashes once per worktree | Stashes are repo-wide; evaluate once per repo |
