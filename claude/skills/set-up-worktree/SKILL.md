@@ -32,9 +32,8 @@ If `GIT_DIR != GIT_COMMON` and not in a submodule: you are already in a linked w
 Parse the output. Each line is `<check>:(ok|missing|na)[=<detail>]`. Collect items that are `missing` and skip to **Step 5**:
 
 **Always-run steps** (idempotent — run regardless of health check):
-- Step 5b (`crg`) — always; build the graph every time so MCP tools work
-- Step 5c (`dev_setup`) — if `tools/dev_setup.sh` exists
-- Step 5e (`mcp_sync`) — always; run after Step 5 if `copy_files` was missing (needs the file to exist first), otherwise run immediately in parallel with the missing-item steps
+- Step 5b (`dev_setup`) — if `tools/dev_setup.sh` exists
+- Step 5d (`mcp_sync`) — always; run after Step 5 if `copy_files` was missing (needs the file to exist first), otherwise run immediately in parallel with the missing-item steps
 
 **Health-check-gated steps** (only run if `missing`):
 
@@ -42,10 +41,10 @@ Parse the output. Each line is `<check>:(ok|missing|na)[=<detail>]`. Collect ite
 |---|---|
 | `copy_files` | Step 5 (copy env files) |
 | `upstream` | Step 4c |
-| `hooks` | Step 5d |
-| `ios_spm` | Step 5f |
+| `hooks` | Step 5c |
+| `ios_spm` | Step 5e |
 
-Run all applicable steps in parallel where possible. The only hard ordering constraint: if `copy_files` is missing, run Step 5 first and then kick off Step 5e (`mcp_sync`) alongside any remaining parallel steps.
+Run all applicable steps in parallel where possible. The only hard ordering constraint: if `copy_files` is missing, run Step 5 first and then kick off Step 5d (`mcp_sync`) alongside any remaining parallel steps.
 
 Once all applicable steps finish, continue to **Step 6 — Report** and follow it exactly, including the final `claude-at` printf line — do not improvise a substitute summary.
 
@@ -169,48 +168,7 @@ mkdir -p <worktree-path>/temp
 
 This is idempotent — safe to run even if `temp/` already exists.
 
-## Step 5b — Initialize code-review-graph
-
-Always attempt to build the graph. First verify the command is available:
-
-```bash
-which code-review-graph
-```
-
-If the command is **not found**, record `CRG_STATUS=missing` and print immediately:
-
-```
-===========================================================
-  WARNING: code-review-graph NOT FOUND IN PATH
-  MCP graph tools will NOT work in this worktree.
-  Install code-review-graph and re-run this setup step.
-===========================================================
-```
-
-If the command is found, build the graph for the new worktree (this creates `.code-review-graph/graph.db` from scratch if needed):
-
-```bash
-code-review-graph build --repo <worktree-path>
-```
-
-This creates a fresh `.code-review-graph/graph.db` so MCP graph tools work immediately.
-
-- If the build **succeeds**, record `CRG_STATUS=ok`.
-- If the build **fails**, record `CRG_STATUS=failed` and print immediately:
-
-```
-===========================================================
-  WARNING: CODE-REVIEW-GRAPH BUILD FAILED
-  Command: code-review-graph build --repo <worktree-path>
-  Error: <error output>
-  MCP graph tools will NOT work in this worktree until
-  this is resolved. Run the build command manually to retry.
-===========================================================
-```
-
-Continue in all cases — CRG failure is not fatal to worktree setup.
-
-## Step 5c — Run dev setup script (if present)
+## Step 5b — Run dev setup script (if present)
 
 Check whether the worktree has a `tools/dev_setup.sh`:
 
@@ -228,7 +186,7 @@ This handles any repo-specific setup (symlinks, generated files, local config) t
 
 If **absent**, skip silently.
 
-## Step 5d — Install git hooks (if present)
+## Step 5c — Install git hooks (if present)
 
 Check whether the worktree has a `tools/hooks/install.sh`:
 
@@ -246,7 +204,7 @@ This installs any project-specific git hooks into the new worktree's `.git` dire
 
 If **absent**, skip silently.
 
-## Step 5e — Sync MCP permissions
+## Step 5d — Sync MCP permissions
 
 Merge user-scope MCP allow entries into the worktree's `.claude/settings.local.json` (gitignored) so subagents inherit them without prompts:
 
@@ -256,7 +214,7 @@ Merge user-scope MCP allow entries into the worktree's `.claude/settings.local.j
 
 If the command fails, report the error but continue — it is not fatal.
 
-## Step 5f — Resolve iOS SPM dependencies (Flutter/iOS projects)
+## Step 5e — Resolve iOS SPM dependencies (Flutter/iOS projects)
 
 Check whether the worktree contains an iOS Xcode workspace:
 
@@ -296,7 +254,6 @@ Print a summary:
 - `temp/` directory: "created ✓" or "already existed"
 - Env files copied (list each) or "no env files found"
 - Any env files skipped (already existed)
-- CRG status: "graph built ✓" / "⚠ code-review-graph not found in PATH" / "⚠ graph build failed — MCP graph tools unavailable"
 - iOS SPM status (if applicable): "SPM dependencies resolved ✓" / "⚠ SPM resolution failed — Xcode builds may fail"
 - Reminder to run any install steps if the project has them (e.g. `npm install`, `bundle install`) — check for `package.json`, `Gemfile`, `pyproject.toml`, or `go.mod` in the new worktree and mention the appropriate install command.
 

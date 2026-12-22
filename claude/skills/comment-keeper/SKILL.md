@@ -136,6 +136,8 @@ try {
 }
 ```
 
+IMPORTANT: project rules about line wrapping overrule this preference.
+
 ### Rule 5: No TODOs or FIXMEs in committed code
 
 `TODO` and `FIXME` comments must not be committed. They signal unfinished work and rot immediately — they accumulate, are never revisited, and mislead future readers about intent.

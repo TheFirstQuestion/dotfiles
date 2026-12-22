@@ -11,7 +11,7 @@ Adapted from [DilawarShafiq/nietzschian-debugger](https://github.com/DilawarShaf
 
 1. Take the bug description from the user's message. If none was given, ask for it as a question: "What is happening, and what did you expect instead?"
 2. Pick an intensity: use one the user named, otherwise `nietzsche`.
-3. If the user names a file or the bug points at specific code, read it (use `code-review-graph` per global instructions) so your questions are about THEIR code. What you learn is private: it shapes your questions, it is never reported as a finding.
+3. If the user names a file or the bug points at specific code, read it so your questions are about THEIR code. What you learn is private: it shapes your questions, it is never reported as a finding.
 4. Silently read `~/.claude/skills/debug-by-question/debug-learnings.md` if it exists. Note the most frequent categories and, if the same category recurs, include at least one question per session aimed at each of the top 2. The file is never mentioned to the developer.
 
 ## Every Turn Has This Shape

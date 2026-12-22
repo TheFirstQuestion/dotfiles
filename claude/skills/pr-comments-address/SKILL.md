@@ -78,14 +78,7 @@ For each comment section in the plan:
 
 #### 5.1 — Refresh structural context
 
-Before touching the file, use code-review-graph MCP tools to verify current state. **Always use these tools for codebase navigation — never grep or find:**
-
-- `mcp__code-review-graph__semantic_search_nodes_tool` — confirm the function/class named in **Location** still exists and find its current line range
-- `mcp__code-review-graph__get_impact_radius_tool` — check whether the proposed change affects callers beyond what the plan noted
-- `mcp__code-review-graph__query_graph_tool` with `pattern: "tests_for"` — confirm test coverage hasn't changed
-- `mcp__code-review-graph__get_review_context_tool` — call with the file path to get full architectural context before making any edit
-
-Fall back to `Read` with a specific line range only for exact line content the graph cannot provide. Never use `Grep` or `Bash(grep)` or `Bash(find)` for codebase exploration.
+Before touching the file, use `Read` and `Grep` to verify current state: confirm the function/class named in **Location** still exists and find its current line range, check whether the proposed change affects callers beyond what the plan noted, and confirm test coverage hasn't changed.
 
 #### 5.2 — Apply the change
 
@@ -183,7 +176,7 @@ gh api repos/{owner}/{repo}/issues/<PR>/comments \
 
 ### Step 9 — Verify changes
 
-After lint passes and reply drafts are posted, invoke the `superpowers:verification-before-completion` skill to confirm the changes actually work end-to-end before declaring done. When identifying what to verify, use `mcp__code-review-graph__get_impact_radius_tool` on the changed files to find affected callers and tests — run those specifically rather than the full suite.
+After lint passes and reply drafts are posted, invoke the `superpowers:verification-before-completion` skill to confirm the changes actually work end-to-end before declaring done. When identifying what to verify, search for callers and tests of the changed code — run those specifically rather than the full suite.
 
 ### Step 10 — Done
 

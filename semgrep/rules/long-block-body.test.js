@@ -116,3 +116,29 @@ if (outerCond) {
 	}
 }
 
+// ok: long-block-body-js
+for (const item of items) {
+	if (item.id == null) continue;
+	results.push({
+		id: item.id,
+		date: mapDate(item.date),
+		type: item.type,
+		name: item.name,
+		status: item.status,
+		stage: item.stage,
+		departmentId:
+			item.departmentId == null ? undefined : String(item.departmentId),
+	});
+}
+
+// ok: long-block-body-js
+for (const item of items) {
+	items.forEach((i) => {
+		const p0 = 0;
+		const p1 = 1;
+		const p2 = 2;
+		const p3 = 3;
+		const p4 = 4;
+		const p5 = 5;
+	});
+}

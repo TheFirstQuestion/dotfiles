@@ -4,14 +4,6 @@
 
 Always use US English in all responses and written content.
 
-## Code exploration
-
-When exploring or searching code, always use `code-review-graph` (CRG) if it is available as an MCP tool in the current project. Fall back to `grep` / `find` only if CRG is not available.
-
-If CRG is not available in a project, tell the user and offer to help them set it up before proceeding.
-
-If CRG returns no results, only a handful of indexed files, or results that seem stale (missing files or symbols that clearly exist), rebuild the graph immediately by running `code-review-graph build`, then retry the query. Do not ask — the build is idempotent. Never fall back to grep while CRG is available.
-
 ## Debugging
 
 - When in doubt, add a bunch of debugging print statements and watch it run (remember to remove them later!).
@@ -30,14 +22,17 @@ If CRG returns no results, only a handful of indexed files, or results that seem
 
 ## Manual testing and running services
 
-- Never start running services (dev servers, background processes, etc.) or perform manual testing via MCP tools (iOS Simulator, chrome-devtools, or similar) unless explicitly asked to. The human will almost always do manual testing themselves.
+- Never start or stop a running service (dev servers, background processes, etc.) yourself. The human always starts and stops services.
+- When you reach a step that says to test something (manual testing, or any test through MCP tools such as the iOS Simulator or chrome-devtools, or any test that needs a service running), do not start the service and do not begin testing. Stop and tell the human what they need to start before you can run the tests, e.g. "To run these tests, start the server with the following settings: ...". Give them everything needed to start it exactly as you expect it to be run: the commands, working directory, environment variables, config or env files, ports, and any prerequisites (migrations, seed data, dependent services).
+- Wait for the human to confirm the service is running. Once they do, you run the tests yourself, however long or multi-step they are. Do not hand the testing back to the human. When the tests are finished, report the results and leave the service running; the human will stop it.
 
 ## Code editing rules
 
 - AI can never independently remove existing comments from code, even if they appear redundant or obvious.
 - Code must be clean (no errors, no lint warnings) before a task is considered done. Keep editing until `flutter analyze` (or the equivalent linter for the project) passes cleanly.
 - For multiline comments (docstrings, block comments), keep each paragraph on its own line and let the editor handle line wrapping. Do not hard-wrap paragraphs into short lines — a paragraph should be one long line in the source, not manually broken at ~80 columns.
-- Same rule for Markdown docs and similar prose files (README, plans, notes): write each paragraph as one long line and let the editor soft-wrap it. Do not insert manual line breaks to wrap paragraphs at ~80 columns.
+- Markdown docs and similar prose files (README, plans, notes) inside a repo that also contains code: same rule as comments, write each paragraph as one long line and let the editor soft-wrap it. Do not insert manual line breaks to wrap paragraphs at ~80 columns.
+- Markdown-document-only repos (such as `dimer-product`) and PRs that change only Markdown documents: write one sentence per line, so later edits produce small diffs. Separate paragraphs and sections with blank lines. Do not wrap a sentence across lines. Keep headings, table rows (one row per line) and code fences as they are, and indent a list item's later sentences under the item text so it stays one item. Do not split inside backticks or parentheses, or after `e.g.` and `i.e.`.
 - Exception: git commit message bodies. Unlike comments and Markdown prose, hard-wrap commit message body lines at 80 characters, per Git convention.
 
 ## GitHub rules

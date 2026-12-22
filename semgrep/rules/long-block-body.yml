@@ -1,5 +1,5 @@
 rules:
-  # Six statement metavariables ($S1..$S6) followed by $...REST means the body has MORE than 5 statements. The body is bound as $...BODY and re-parsed by metavariable-pattern to get a true statement count (see "Counting body length" in semgrep/README.md).
+  # Six statement metavariables ($S1..$S6) followed by a trailing `...` anchor at the top of the block, so the body has MORE than 5 top-level statements. Don't bind the body as $...BODY and gate it with a metavariable-pattern here: that re-parses the body and matches the statement sequence anywhere inside it, so an object literal with 6+ properties (or any nested block with 6+ statements) in a short body gets flagged (see "Counting body length" in semgrep/README.md).
   - id: long-block-body-js
     languages: [javascript, typescript]
     severity: INFO
@@ -7,24 +7,25 @@ rules:
     patterns:
       - pattern-either:
           - patterns:
-              - pattern: if ($COND) { $...BODY }
+              - pattern: |
+                  if ($COND) { $S1; $S2; $S3; $S4; $S5; $S6; ... }
               - focus-metavariable: $COND
           - patterns:
-              - pattern: while ($COND) { $...BODY }
+              - pattern: |
+                  while ($COND) { $S1; $S2; $S3; $S4; $S5; $S6; ... }
               - focus-metavariable: $COND
           - patterns:
-              - pattern: for (...; $COND; ...) { $...BODY }
+              - pattern: |
+                  for (...; $COND; ...) { $S1; $S2; $S3; $S4; $S5; $S6; ... }
               - focus-metavariable: $COND
           - patterns:
-              - pattern: for ($VAR in $ITER) { $...BODY }
+              - pattern: |
+                  for ($VAR in $ITER) { $S1; $S2; $S3; $S4; $S5; $S6; ... }
               - focus-metavariable: $ITER
           - patterns:
-              - pattern: for ($VAR of $ITER) { $...BODY }
+              - pattern: |
+                  for ($VAR of $ITER) { $S1; $S2; $S3; $S4; $S5; $S6; ... }
               - focus-metavariable: $ITER
-      - metavariable-pattern:
-          metavariable: $...BODY
-          patterns:
-            - pattern: $S1; $S2; $S3; $S4; $S5; $S6; $...REST
 
   - id: long-block-body-py
     languages: [python]

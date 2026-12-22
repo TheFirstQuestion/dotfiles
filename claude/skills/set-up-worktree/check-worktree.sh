@@ -32,17 +32,6 @@ check_copy_files() {
   fi
 }
 
-# --- code-review-graph ---
-check_crg() {
-  if [[ ! -d "$REPO_ROOT/.code-review-graph" ]]; then
-    echo "crg:na"
-  elif [[ -f "$WORKTREE_PATH/.code-review-graph/graph.db" ]]; then
-    echo "crg:ok"
-  else
-    echo "crg:missing"
-  fi
-}
-
 # --- git upstream tracking ---
 check_upstream() {
   if git -C "$WORKTREE_PATH" rev-parse --abbrev-ref --symbolic-full-name @{u} >/dev/null 2>&1; then
@@ -83,7 +72,6 @@ check_ios_spm() {
 }
 
 check_copy_files &
-check_crg &
 check_upstream &
 check_hooks &
 check_ios_spm &

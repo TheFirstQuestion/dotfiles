@@ -174,25 +174,23 @@ Then stop.
 
 ### Step 5 — Build the implementation plan (no code changes)
 
-**Do not enter plan mode for this step.** Plan mode forces confirmation prompts on every MCP tool call (e.g. `code-review-graph`) even when already allow-listed, which adds unnecessary friction to what is a read-only analysis pass. Stay in the current permission mode instead.
+**Do not enter plan mode for this step.** Plan mode forces confirmation prompts on every MCP tool call even when already allow-listed, which adds unnecessary friction to what is a read-only analysis pass. Stay in the current permission mode instead.
 
-This step is still strictly read-only: use `Read`, `AskUserQuestion`, and the `code-review-graph` MCP tools freely, but do not use `Edit`, `Write`, `NotebookEdit`, or any `Bash` command that modifies a file or the repo state — with exactly one exception: the plan document itself, written via `Write` in Step 5.5. If you find yourself about to modify a source file, stop; implementation belongs in the `/pr-comments-address` session, not here.
+This step is still strictly read-only: use `Read`, `Grep`, `Glob`, and `AskUserQuestion` freely, but do not use `Edit`, `Write`, `NotebookEdit`, or any `Bash` command that modifies a file or the repo state — with exactly one exception: the plan document itself, written via `Write` in Step 5.5. If you find yourself about to modify a source file, stop; implementation belongs in the `/pr-comments-address` session, not here.
 
-#### 5.1 — Gather structural context with the knowledge graph
+#### 5.1 — Gather structural context
 
-For each selected comment, use code-review-graph MCP tools to collect context _before_ reading files directly. **Always use these tools for codebase navigation — never grep or find.** Run these in parallel where independent:
+For each selected comment, collect context _before_ reading whole files. Run these in parallel where independent:
 
-- `mcp__code-review-graph__get_review_context_tool` — full architectural context for the affected file
-- `mcp__code-review-graph__semantic_search_nodes_tool` — find the relevant function/class by name or keyword from the comment body
-- `mcp__code-review-graph__get_impact_radius_tool` — understand what else is affected if this code changes
-- `mcp__code-review-graph__query_graph_tool` with `pattern: "callers_of"` — find all callers of the function being changed
-- `mcp__code-review-graph__query_graph_tool` with `pattern: "tests_for"` — check whether the affected code has tests
+- Find the relevant function/class by name or keyword from the comment body
+- Find all callers of the function being changed, to understand what else is affected
+- Check whether the affected code has tests
 
-Fall back to `Read` with a specific line range only for exact line content the graph cannot provide (e.g. SQL queries, schema literals). Never use `Grep` or `Bash(grep/find)` for codebase exploration.
+Use `Read` with a specific line range for exact line content (e.g. SQL queries, schema literals).
 
 #### 5.2 — Read the affected files and evaluate each comment
 
-Read each file referenced by a selected comment once. Use the graph-resolved locations from 5.1; do not rely solely on the line numbers from the comment (they may have drifted). Note the current surrounding context for each change site.
+Read each file referenced by a selected comment once. Use the locations resolved in 5.1; do not rely solely on the line numbers from the comment (they may have drifted). Note the current surrounding context for each change site.
 
 For each comment, apply the `receiving-code-review` evaluation before writing the proposed change:
 - Verify the suggestion is technically correct for this codebase
@@ -280,9 +278,9 @@ Each field must be separated by a blank line so markdown renders it as a block (
 <relevant lines>
 ```
 
-**Callers affected:** <list from graph, or "none / not applicable">
+**Callers affected:** <list, or "none / not applicable">
 
-**Tests covering this code:** <list from graph, or "none found">
+**Tests covering this code:** <list, or "none found">
 
 **Convention notes:** <any rule from CLAUDE.md or .claude/rules/ that applies; flag conflicts>
 
